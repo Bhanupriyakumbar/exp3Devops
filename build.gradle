@@ -1,0 +1,32 @@
+plugins {
+    id 'application'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('junit:junit:4.13.2')
+
+}
+
+test {
+    outputs.upToDateWhen { false }
+
+    events "passed", "failed", "skipped"
+    exceptionFormat "full"
+    showStandardStreams = true
+}
+
+application{
+    mainClass='org.example.AdditionOperation'
+}
+task printMessage {
+    doLast {
+        println 'This is a custom task automation'
+    }
+}
